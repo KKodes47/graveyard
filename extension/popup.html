@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        width: 300px;
+        font: 14px/1.45 "IBM Plex Sans", system-ui, sans-serif;
+        background: #14110e;
+        color: #f3ece4;
+        padding: 14px;
+      }
+      h1 { font-size: 15px; margin: 0 0 6px; letter-spacing: 0.08em; text-transform: uppercase; }
+      p { color: #9c9186; margin: 0 0 12px; }
+      button {
+        width: 100%;
+        min-height: 40px;
+        margin-top: 8px;
+        border: 1px solid #2c261f;
+        border-radius: 999px;
+        background: #f3ece4;
+        color: #14110e;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.secondary { background: transparent; color: #f3ece4; }
+      button.danger { background: #c45c26; color: #fff; border-color: #c45c26; }
+      .status { min-height: 1.3em; color: #c9a27a; margin-top: 10px; }
+      [hidden] { display: none !important; }
+      .more-actions { margin-top: 12px; }
+    </style>
+  </head>
+  <body>
+    <div id="idle">
+      <h1>Graveyard</h1>
+      <p>Stays on this computer. Import a copy, decide in the app, then Apply. Deletes wait for this popup.</p>
+      <button id="import" type="button">Import bookmarks and open Graveyard</button>
+      <div class="more-actions">
+        <button id="save" class="secondary" type="button">Save this tab</button>
+        <button id="grant-history" class="secondary" type="button">Allow visit history</button>
+        <button id="grant-fetch" class="secondary" type="button">Allow dead-link checks</button>
+      </div>
+    </div>
+    <div id="confirm-box" hidden>
+      <h1>Confirm in this popup</h1>
+      <p id="confirm-body">A page cannot forge this step.</p>
+      <button id="confirm" class="danger" type="button">Confirm apply</button>
+      <button id="cancel" class="secondary" type="button">Cancel</button>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>
